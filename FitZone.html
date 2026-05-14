@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+
+  <title>FitZone Gym</title>
+
+  <link rel="stylesheet" href="style.css"/>
+
+  <link
+    rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+  />
+</head>
+
+<body>
+
+  <!-- NAVBAR -->
+  <header class="navbar">
+
+    <div class="logo">
+      FIT<span>ZONE</span>
+    </div>
+
+    <nav id="navLinks">
+      <a href="#home">Home</a>
+      <a href="#calendar">Calendar</a>
+      <a href="#chat">Chat</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+    </nav>
+
+    <div class="nav-actions">
+
+      <span id="userRole">Guest</span>
+
+      <button id="notificationsBtn" class="icon-btn" onclick="toggleNotifications()">
+        <i class="fa-solid fa-bell"></i>
+        <span id="notificationCount" class="badge hidden">0</span>
+      </button>
+
+      <button id="loginBtn">
+        Login
+      </button>
+
+      <button id="logoutBtn" class="hidden">
+        Logout
+      </button>
+
+      <div class="menu-btn" id="menuBtn">
+        <i class="fa-solid fa-bars"></i>
+      </div>
+
+    </div>
+
+  </header>
+
+  <!-- LOGIN PAGE -->
+  <section class="login-page hidden" id="loginPage">
+    <div class="login-box">
+      <h2>Login</h2>
+      <input type="text" id="username" placeholder="Username">
+      <input type="password" id="password" placeholder="Password">
+      <button onclick="login()">Login</button>
+      <button class="secondary" onclick="closeLogin()">Cancel</button>
+      <p class="hint">Default admin: <strong>admin</strong> / <strong>admin123</strong></p>
+      <p class="hint">Use created member accounts to login after admin registration.</p>
+    </div>
+  </section>
+
+  <!-- HERO -->
+  <section class="hero" id="home">
+
+    <div class="overlay"></div>
+
+    <div class="hero-content">
+
+      <h1>Transform Your Body</h1>
+
+      <p>
+        Push your limits and become stronger every day.
+      </p>
+
+      <button class="join-btn" onclick="openLogin()">
+        Join Now
+      </button>
+
+    </div>
+
+  </section>
+
+  <!-- PROGRAMS -->
+  <section class="programs">
+
+    <h2 class="section-title">
+      Featured Programs
+    </h2>
+
+    <div class="program-grid">
+
+      <div class="program-card">
+        <img src="resources/StrengthTraining.jpg">
+        <h3>Strength Training</h3>
+        <p>Build power and muscle efficiently.</p>
+      </div>
+
+      <div class="program-card">
+        <img src="resources/Cardio.jpg">
+        <h3>Cardio</h3>
+        <p>Boost endurance and stamina.</p>
+      </div>
+
+      <div class="program-card">
+        <img src="resources/CrossFit.jpg">
+        <h3>CrossFit</h3>
+        <p>High intensity training for all levels.</p>
+      </div>
+
+      <div class="program-card">
+        <img src="resources/PersonalCoaching.jpg">
+        <h3>Personal Coaching</h3>
+        <p>Personalized fitness guidance.</p>
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- BMI -->
+  <section class="bmi-section">
+
+    <h2 class="section-title">
+      BMI Calculator
+    </h2>
+
+    <div class="bmi-box">
+
+      <input type="number" id="height" placeholder="Height (cm)">
+      <input type="number" id="weight" placeholder="Weight (kg)">
+
+      <button onclick="calculateBMI()">
+        Calculate BMI
+      </button>
+
+      <h3 id="bmiResult"></h3>
+
+    </div>
+
+  </section>
+
+  <!-- POSTS -->
+  <section class="posts-section">
+
+    <h2 class="section-title">
+      Gym Announcements
+    </h2>
+
+    <div id="adminPanel" class="hidden admin-panel">
+      <div class="admin-card">
+        <h3>Admin Controls</h3>
+        <div class="admin-grid">
+          <div class="admin-section">
+            <h4>Create Member Account</h4>
+            <input type="text" id="newUsername" placeholder="Username">
+            <input type="password" id="newPassword" placeholder="Password">
+            <input type="text" id="firstName" placeholder="First Name">
+            <input type="text" id="middleName" placeholder="Middle Name">
+            <input type="text" id="lastName" placeholder="Last Name">
+            <input type="text" id="suffix" placeholder="Suffix">
+            <input type="date" id="birthday" placeholder="Birthday">
+            <input type="text" id="bloodType" placeholder="Blood Type">
+            <div class="row-inputs">
+              <input type="number" id="newHeight" placeholder="Height (cm)" oninput="updateAccountBMI()">
+              <input type="number" id="newWeight" placeholder="Weight (kg)" oninput="updateAccountBMI()">
+            </div>
+            <p id="accountBMIResult" class="small-text">BMI will show here</p>
+            <button onclick="createAccount()">Create Account</button>
+          </div>
+          <div class="admin-section">
+            <h4>Add Notification</h4>
+            <input type="text" id="notifTitle" placeholder="Title">
+            <textarea id="notifMessage" placeholder="Message"></textarea>
+            <select id="notifType">
+              <option value="Announcement">Announcement</option>
+              <option value="Achievement">Achievement</option>
+            </select>
+            <button onclick="addNotification()">Publish Notification</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="postsContainer" class="posts-grid"></div>
+
+  </section>
+
+  <!-- CALENDAR -->
+  <section class="calendar-section" id="calendar">
+
+    <h2 class="section-title">
+      Workout Schedule
+    </h2>
+
+    <div class="calendar-container">
+      <div class="calendar-header">
+        <button onclick="prevMonth()">&lt;</button>
+        <h3 id="calendarTitle">May 2026</h3>
+        <button onclick="nextMonth()">&gt;</button>
+      </div>
+      <table class="calendar-table" id="calendarTable">
+        <thead>
+          <tr>
+            <th>Sun</th>
+            <th>Mon</th>
+            <th>Tue</th>
+            <th>Wed</th>
+            <th>Thu</th>
+            <th>Fri</th>
+            <th>Sat</th>
+          </tr>
+        </thead>
+        <tbody id="calendarBody"></tbody>
+      </table>
+    </div>
+
+    <div class="schedule-form">
+      <h4>Add Activity</h4>
+      <input type="text" id="activityTitle" placeholder="Activity">
+      <input type="date" id="activityDate">
+      <input type="time" id="activityTime">
+      <textarea id="activityNotes" placeholder="Notes"></textarea>
+      <button onclick="addActivity()">Add</button>
+    </div>
+
+    <div class="schedule-grid" id="scheduleContainer"></div>
+
+  </section>
+
+  <!-- CHAT SECTION -->
+  <section class="chat-section" id="chat">
+    <h2 class="section-title">Chat</h2>
+    <div class="chat-layout">
+      <div class="chat-sidebar">
+        <button class="chat-tab active" id="groupTab" onclick="setChatTarget('group','group')">Group Chat</button>
+        <h4>Contacts</h4>
+        <div id="chatUsers" class="chat-users"></div>
+      </div>
+      <div class="chat-window">
+        <div class="chat-header" id="chatHeader">Group Chat</div>
+        <div class="chat-messages" id="chatMessages"></div>
+        <div class="chat-input">
+          <textarea id="chatInput" placeholder="Type your message"></textarea>
+          <button onclick="sendMessage()">Send</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section class="about-section" id="about">
+
+    <h2 class="section-title">
+      About Us
+    </h2>
+
+    <div class="about-content">
+
+      <p>
+        FitZone Gym inspires people to live healthier,
+        stronger, and more disciplined lives through fitness.
+      </p>
+
+      <div class="stats-grid">
+
+        <div class="stat-card">
+          <h2 class="counter" data-target="1500">0</h2>
+          <p>Members</p>
+        </div>
+
+        <div class="stat-card">
+          <h2 class="counter" data-target="40">0</h2>
+          <p>Trainers</p>
+        </div>
+
+        <div class="stat-card">
+          <h2 class="counter" data-target="200">0</h2>
+          <p>Equipment</p>
+        </div>
+
+        <div class="stat-card">
+          <h2 class="counter" data-target="10">0</h2>
+          <p>Years</p>
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- CONTACT -->
+  <section class="contact-section" id="contact">
+
+    <h2 class="section-title">
+      Contact Us
+    </h2>
+
+    <div class="contact-grid">
+
+      <div class="contact-info">
+
+        <h3>Gym Details</h3>
+
+        <p>
+          <i class="fa-solid fa-location-dot"></i>
+          Navotas City, Philippines
+        </p>
+
+        <p>
+          <i class="fa-solid fa-phone"></i>
+          +639 934 039 625
+        </p>
+
+        <p>
+          <i class="fa-solid fa-envelope"></i>
+          fitzone@email.com
+        </p>
+
+        <div class="social-icons">
+
+          <i class="fa-brands fa-facebook"></i>
+          <i class="fa-brands fa-instagram"></i>
+          <i class="fa-brands fa-youtube"></i>
+          <i class="fa-brands fa-x-twitter"></i>
+
+        </div>
+
+      </div>
+
+      <form class="contact-form">
+
+        <input type="text" placeholder="Your Name">
+
+        <input type="email" placeholder="Your Email">
+
+        <textarea placeholder="Your Message"></textarea>
+
+        <button type="submit">
+          Send Message
+        </button>
+
+      </form>
+
+    </div>
+
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+
+    <p>
+      © 2026 FitZone Gym. All Rights Reserved.
+    </p>
+
+  </footer>
+
+  <!-- NOTIFICATIONS DRAWER -->
+  <div class="notification-drawer hidden" id="notificationDrawer">
+    <div class="drawer-header">
+      <h3>Notifications</h3>
+      <button onclick="toggleNotifications()">Close</button>
+    </div>
+    <div id="notificationList" class="notification-list"></div>
+  </div>
+
+  <script src="script.js"></script>
+
+</body>
+</html>

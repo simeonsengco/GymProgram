@@ -1,0 +1,649 @@
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  scroll-behavior:smooth;
+  font-family:Arial, sans-serif;
+}
+
+body{
+  background:#0f0f0f;
+  color:white;
+  overflow-x:hidden;
+}
+
+img{
+  width:100%;
+  display:block;
+}
+
+/* NAVBAR */
+
+.navbar{
+  position:sticky;
+  top:0;
+  width:100%;
+  z-index:1000;
+
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+
+  padding:15px 8%;
+
+  background:rgba(0,0,0,0.7);
+  backdrop-filter:blur(10px);
+}
+
+.logo{
+  font-size:30px;
+  font-weight:bold;
+}
+
+.logo span{
+  color:#ff3c00;
+}
+
+nav{
+  display:flex;
+  gap:25px;
+}
+
+nav a{
+  color:white;
+  text-decoration:none;
+  transition:0.3s;
+}
+
+nav a:hover{
+  color:#ff3c00;
+}
+
+.nav-actions{
+  display:flex;
+  align-items:center;
+  gap:10px;
+}
+
+button{
+  border:none;
+  cursor:pointer;
+  border-radius:10px;
+  transition:0.3s;
+}
+
+#loginBtn,
+#logoutBtn,
+.join-btn,
+.schedule-form button,
+.contact-form button,
+#adminPanel button,
+.bmi-box button{
+  padding:12px 20px;
+  background:#ff3c00;
+  color:white;
+  font-weight:bold;
+}
+
+button:hover{
+  transform:translateY(-3px);
+}
+
+.hidden{
+  display:none;
+}
+
+/* MOBILE MENU */
+
+.menu-btn{
+  display:none;
+  font-size:25px;
+  cursor:pointer;
+}
+
+/* HERO */
+
+.hero{
+  height:100vh;
+  position:relative;
+
+  background:
+    url('resources/wall.jpg')
+    center/cover no-repeat;
+
+  display:flex;
+  justify-content:center;
+  align-items:center;
+}
+
+.overlay{
+  position:absolute;
+  inset:0;
+  background:rgba(0,0,0,0.65);
+}
+
+.hero-content{
+  position:relative;
+  text-align:center;
+  z-index:2;
+  padding:20px;
+}
+
+.hero h1{
+  font-size:70px;
+  margin-bottom:20px;
+}
+
+.hero p{
+  font-size:22px;
+  margin-bottom:30px;
+}
+
+/* SECTION */
+
+section{
+  padding:80px 8%;
+}
+
+.section-title{
+  text-align:center;
+  font-size:40px;
+  margin-bottom:50px;
+}
+
+/* GRID */
+
+.program-grid,
+.posts-grid,
+.schedule-grid,
+.stats-grid,
+.contact-grid{
+  display:grid;
+  grid-template-columns:
+  repeat(auto-fit, minmax(250px,1fr));
+
+  gap:25px;
+}
+
+/* CARD */
+
+.program-card,
+.post-card,
+.schedule-card,
+.stat-card{
+  background:rgba(255,255,255,0.08);
+
+  backdrop-filter:blur(10px);
+
+  border-radius:20px;
+
+  overflow:hidden;
+
+  box-shadow:0 10px 30px rgba(0,0,0,0.3);
+
+  transition:0.3s;
+}
+
+.program-card:hover,
+.post-card:hover,
+.schedule-card:hover{
+  transform:translateY(-10px);
+}
+
+.program-card h3,
+.program-card p,
+.post-card,
+.schedule-card{
+  padding:15px;
+}
+
+.program-card img{
+  height:220px;
+  object-fit:cover;
+}
+
+/* CALENDAR */
+
+.calendar-container{
+  margin-bottom:40px;
+}
+
+.calendar-header{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin-bottom:20px;
+}
+
+.calendar-header button{
+  background:#ff3c00;
+  color:white;
+  border:none;
+  padding:10px 15px;
+  border-radius:10px;
+  cursor:pointer;
+}
+
+.calendar-table{
+  width:100%;
+  border-collapse:collapse;
+  background:rgba(255,255,255,0.08);
+  border-radius:20px;
+  overflow:hidden;
+}
+
+.calendar-table th,
+.calendar-table td{
+  padding:15px;
+  text-align:center;
+  border:1px solid rgba(255,255,255,0.1);
+}
+
+.calendar-table th{
+  background:#ff3c00;
+  color:white;
+}
+
+.calendar-day{
+  cursor:pointer;
+  transition:0.3s;
+}
+
+.calendar-day:hover{
+  background:rgba(255,255,255,0.1);
+}
+
+.schedule-form{
+  background:rgba(255,255,255,0.08);
+  padding:20px;
+  border-radius:20px;
+  margin-bottom:20px;
+}
+
+.schedule-form h4{
+  margin-bottom:15px;
+}
+
+/* FORM SPACING */
+
+input,
+textarea,
+select{
+  width:100%;
+  padding:14px;
+  border:none;
+  border-radius:10px;
+  outline:none;
+  background:rgba(255,255,255,0.08);
+  color:white;
+  margin-bottom:10px;
+}
+
+input::placeholder,
+textarea::placeholder{
+  color:rgba(255,255,255,0.7);
+}
+
+textarea{
+  min-height:120px;
+  margin-bottom:10px;
+}
+
+.about-content{
+  text-align:center;
+}
+
+.stats-grid{
+  margin-top:50px;
+}
+
+.stat-card{
+  padding:30px;
+}
+
+.counter{
+  font-size:50px;
+  color:#ff3c00;
+}
+
+/* CONTACT */
+
+.contact-info,
+.contact-form{
+  background:rgba(255,255,255,0.08);
+
+  padding:30px;
+
+  border-radius:20px;
+}
+
+.social-icons{
+  margin-top:20px;
+
+  display:flex;
+  gap:15px;
+
+  font-size:25px;
+}
+
+/* FOOTER */
+
+footer{
+  text-align:center;
+  padding:25px;
+  background:black;
+}
+
+/* LOGIN PAGE */
+
+.login-page{
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,0.85);
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  z-index:2000;
+}
+
+.login-page.hidden{
+  display:none;
+}
+
+.login-box{
+  background:#1f1f1f;
+  padding:30px;
+  border-radius:20px;
+  width:320px;
+  display:flex;
+  flex-direction:column;
+  gap:15px;
+}
+
+.login-box input,
+.login-box button,
+.login-box select,
+.login-box textarea{
+  width:100%;
+}
+
+.login-box .hint{
+  color:rgba(255,255,255,0.7);
+  font-size:14px;
+}
+
+.secondary{
+  background:rgba(255,255,255,0.12);
+}
+
+.icon-btn{
+  position:relative;
+  background:rgba(255,255,255,0.08);
+  color:white;
+  width:44px;
+  height:44px;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+}
+
+.badge{
+  position:absolute;
+  top:-6px;
+  right:-6px;
+  background:#ff3c00;
+  color:white;
+  border-radius:50%;
+  width:20px;
+  height:20px;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  font-size:12px;
+}
+
+.admin-panel{
+  margin-bottom:40px;
+}
+
+.admin-card{
+  padding:25px;
+}
+
+.admin-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+  gap:20px;
+}
+
+.admin-section h4{
+  margin-bottom:15px;
+}
+
+.row-inputs{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:15px;
+}
+
+.small-text{
+  color:rgba(255,255,255,0.7);
+}
+
+.chat-section{
+  padding-bottom:40px;
+}
+
+.chat-layout{
+  display:grid;
+  grid-template-columns:280px 1fr;
+  gap:20px;
+}
+
+.chat-sidebar{
+  display:flex;
+  flex-direction:column;
+  gap:15px;
+}
+
+.chat-tab,
+.chat-contact{
+  width:100%;
+  background:rgba(255,255,255,0.08);
+  padding:14px;
+  border-radius:12px;
+  text-align:left;
+  color:white;
+}
+
+.chat-tab.active,
+.chat-contact:hover{
+  background:#ff3c00;
+}
+
+.chat-users{
+  display:flex;
+  flex-direction:column;
+  gap:10px;
+}
+
+.chat-window{
+  padding:20px;
+  display:flex;
+  flex-direction:column;
+  gap:15px;
+  min-height:500px;
+}
+
+.chat-header{
+  font-size:22px;
+  border-bottom:1px solid rgba(255,255,255,0.12);
+  padding-bottom:10px;
+}
+
+.chat-messages{
+  flex:1;
+  overflow-y:auto;
+  display:flex;
+  flex-direction:column;
+  gap:10px;
+}
+
+.chat-input{
+  display:flex;
+  gap:15px;
+}
+
+.chat-input textarea{
+  flex:1;
+  min-height:80px;
+}
+
+.chat-bubble{
+  max-width:75%;
+  padding:15px;
+  border-radius:20px;
+  position:relative;
+}
+
+.chat-bubble.mine{
+  align-self:flex-end;
+  background:#ff3c00;
+  color:black;
+}
+
+.chat-bubble.other{
+  align-self:flex-start;
+  background:rgba(255,255,255,0.12);
+}
+
+.chat-bubble .sender{
+  display:block;
+  font-size:12px;
+  margin-bottom:8px;
+  opacity:0.8;
+}
+
+.chat-bubble small{
+  display:block;
+  margin-top:8px;
+  font-size:11px;
+  opacity:0.75;
+}
+
+.chat-empty{
+  padding:40px;
+  text-align:center;
+  color:rgba(255,255,255,0.7);
+}
+
+.notification-drawer{
+  position:fixed;
+  top:0;
+  right:0;
+  width:360px;
+  height:100vh;
+  padding:20px;
+  background:#111;
+  z-index:2500;
+  overflow-y:auto;
+}
+
+.drawer-header{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding-bottom:10px;
+  border-bottom:1px solid rgba(255,255,255,0.12);
+}
+
+.notification-list{
+  display:flex;
+  flex-direction:column;
+  gap:15px;
+  margin-top:15px;
+}
+
+.notification-item{
+  padding:15px;
+}
+
+.notification-item h4{
+  margin-bottom:10px;
+}
+
+.notification-item p{
+  color:rgba(255,255,255,0.85);
+}
+
+.notification-item small{
+  display:block;
+  margin-top:10px;
+  opacity:0.7;
+}
+
+/* RESPONSIVE */
+
+@media(max-width:992px){
+
+  .hero h1{
+    font-size:55px;
+  }
+
+}
+
+@media(max-width:768px){
+
+  nav{
+    position:absolute;
+    top:80px;
+    right:-100%;
+
+    width:250px;
+
+    background:#111;
+
+    flex-direction:column;
+
+    padding:30px;
+
+    transition:0.3s;
+  }
+
+  nav.active{
+    right:0;
+  }
+
+  .menu-btn{
+    display:block;
+  }
+
+  .hero h1{
+    font-size:42px;
+  }
+
+  .hero p{
+    font-size:18px;
+  }
+
+  .section-title{
+    font-size:32px;
+  }
+
+}
+
+@media(max-width:500px){
+
+  .hero h1{
+    font-size:35px;
+  }
+
+  section{
+    padding:60px 5%;
+  }
+
+  .navbar{
+    padding:15px 5%;
+  }
+
+}
